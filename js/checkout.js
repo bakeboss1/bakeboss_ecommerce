@@ -10,7 +10,7 @@ import { getCart, getCartTotal, clearCart, showToast } from "./cart.js";
 
 // Step 1: Paste your Razorpay KEY ID from:
 // razorpay.com → Settings → API Keys → Key ID (starts with rzp_test_ or rzp_live_)
-const RAZORPAY_KEY_ID = "rzp_live_SepsiYGzngnpij";
+const RAZORPAY_KEY_ID = "rzp_test_SesNd2DzFZhDAH";
 
 // ─── Your Supabase project URL (for Edge Functions) ───
 const SUPABASE_FUNCTIONS_URL =
