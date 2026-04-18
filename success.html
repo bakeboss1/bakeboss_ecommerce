@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Bake Boss</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-name">Bake Boss</span>
+      <span class="logo-tag">Crafting Sweet Perfection</span>
+    </a>
+  </div>
+</nav>
+
+<section class="success-page">
+  <div class="container">
+    <div class="success-icon">🎉</div>
+    <h1>Order Confirmed!</h1>
+    <p id="success-msg">Thank you! Your delicious order has been placed successfully. We're already baking your goodies!</p>
+    <div class="order-id-badge" id="order-id-box" style="display:none;">
+      Order ID: <strong id="order-id-text"></strong>
+    </div>
+    <p style="color:var(--text-light); font-size:.88rem; margin-bottom:32px;">
+      📧 A confirmation email has been sent to you.<br>
+      Your order will be delivered within 4–6 hours (same-day orders before 11 AM).
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+      <a href="index.html" class="btn btn-outline">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('order_id');
+  const name = params.get('name');
+
+  if (name) {
+    document.getElementById('success-msg').textContent =
+      `Thank you, ${decodeURIComponent(name)}! Your delicious order has been placed successfully. We're already baking your goodies!`;
+  }
+
+  if (orderId) {
+    const box = document.getElementById('order-id-box');
+    box.style.display = 'inline-block';
+    document.getElementById('order-id-text').textContent = orderId;
+  }
+</script>
+</body>
+</html>

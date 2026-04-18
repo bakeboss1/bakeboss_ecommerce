@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category — Bake Boss</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-name">Bake Boss</span>
+      <span class="logo-tag">Crafting Sweet Perfection</span>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="category.html?cat=Cakes">Cakes</a></li>
+      <li><a href="category.html?cat=Cookies">Cookies</a></li>
+      <li><a href="category.html?cat=Brownies">Brownies</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="cart.html" class="cart-icon-btn" aria-label="Cart">
+        🛒
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="navbar-logo"><span class="logo-name">Bake Boss</span></a>
+    <button class="close-menu" id="close-menu-btn">✕</button>
+  </div>
+  <ul class="mobile-menu-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html?cat=Cakes">Cakes</a></li>
+    <li><a href="category.html?cat=Cookies">Cookies</a></li>
+    <li><a href="category.html?cat=Brownies">Brownies</a></li>
+    <li><a href="cart.html">🛒 Cart</a></li>
+  </ul>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb" style="justify-content:center;">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span id="breadcrumb-cat">Category</span>
+    </div>
+    <h1 id="page-title">Products</h1>
+    <p id="page-subtitle">Browse our handcrafted selection</p>
+  </div>
+</div>
+
+<!-- Products -->
+<section class="category-page">
+  <div class="container">
+    <div class="category-page-header">
+      <!-- Category tabs -->
+      <div class="filter-tabs" style="justify-content:flex-start;">
+        <a href="category.html?cat=Cakes" class="filter-tab" id="tab-cakes">🎂 Cakes</a>
+        <a href="category.html?cat=Cookies" class="filter-tab" id="tab-cookies">🍪 Cookies</a>
+        <a href="category.html?cat=Brownies" class="filter-tab" id="tab-brownies">🍫 Brownies</a>
+        <a href="index.html#products" class="filter-tab">All Products</a>
+      </div>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <span>© 2024 Bake Boss. All rights reserved.</span>
+      <a href="index.html" style="color:rgba(255,255,255,.6);">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+
+<script type="module">
+  import { fetchProducts, renderProducts, renderSkeletons } from './js/products.js';
+  import { updateCartBadge } from './js/cart.js';
+
+  updateCartBadge();
+
+  // Read category from URL
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat') || 'Cakes';
+
+  // Set page text
+  const icons = { Cakes: '🎂', Cookies: '🍪', Brownies: '🍫' };
+  document.getElementById('page-title').textContent = `${icons[cat] || '🍰'} ${cat}`;
+  document.getElementById('page-subtitle').textContent = `Our freshly baked ${cat.toLowerCase()} collection`;
+  document.getElementById('breadcrumb-cat').textContent = cat;
+  document.title = `${cat} — Bake Boss`;
+
+  // Mark active tab
+  const tabId = `tab-${cat.toLowerCase()}`;
+  const tab = document.getElementById(tabId);
+  if (tab) tab.classList.add('active');
+
+  // Load products
+  const grid = document.getElementById('products-grid');
+  renderSkeletons(grid, 6);
+
+  fetchProducts(cat).then(products => renderProducts(products, grid));
+
+  // Mobile menu
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+  });
+  document.getElementById('close-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+  });
+</script>
+</body>
+</html>

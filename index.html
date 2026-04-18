@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<<<<<<< HEAD
     <title>Bake Boss – Cakes & Cookies</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400&display=swap"
@@ -199,5 +200,383 @@
     </svg>
 
     <script src="script.js"></script>
+=======
+    <title>Bake Boss — Crafting Sweet Perfection</title>
+    <meta
+      name="description"
+      content="Bake Boss — Artisan cakes, cookies, and brownies baked fresh daily. Order online and get delivered to your door."
+    />
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      /* hero placeholder image fallback bg */
+      .hero-img {
+        background: linear-gradient(135deg, #f9c5ad, #f2b59e);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── NAVBAR ─── -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="navbar-logo">
+          <span class="logo-name">Bake Boss</span>
+          <span class="logo-tag">Crafting Sweet Perfection</span>
+        </a>
+        <ul class="navbar-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="category.html?cat=Cakes">Cakes</a></li>
+          <li><a href="category.html?cat=Cookies">Cookies</a></li>
+          <li><a href="category.html?cat=Brownies">Brownies</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 16px">
+          <a href="cart.html" class="cart-icon-btn" aria-label="Cart">
+            🛒
+            <span class="cart-badge" id="cart-badge" style="display: none"
+              >0</span
+            >
+          </a>
+          <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─── MOBILE MENU ─── -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <a href="index.html" class="navbar-logo">
+          <span class="logo-name">Bake Boss</span>
+        </a>
+        <button class="close-menu" id="close-menu-btn">✕</button>
+      </div>
+      <ul class="mobile-menu-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html?cat=Cakes">Cakes</a></li>
+        <li><a href="category.html?cat=Cookies">Cookies</a></li>
+        <li><a href="category.html?cat=Brownies">Brownies</a></li>
+        <li><a href="cart.html">🛒 Cart</a></li>
+      </ul>
+    </div>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+      <div class="hero-bg-circle"></div>
+      <div class="hero-bg-circle"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-eyebrow">✨ Freshly Baked Daily</span>
+          <h1 class="hero-title">
+            Crafting <em>Sweet</em><br />Perfection, One<br />Bite at a Time
+          </h1>
+          <p class="hero-desc">
+            Handcrafted cakes, cookies, and brownies made with premium
+            ingredients and a whole lot of love. Order online, delivered fresh
+            to your door.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">🎂 Explore Menu</a>
+            <a href="cart.html" class="btn btn-outline">View Cart</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num">2000+</div>
+              <div class="label">Happy Customers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">50+</div>
+              <div class="label">Recipes</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">4.9★</div>
+              <div class="label">Avg Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <div class="hero-image-bg"></div>
+          <img
+            class="hero-img"
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=80"
+            alt="Beautiful chocolate cake"
+            loading="eager"
+            onerror="
+              this.style.background = 'linear-gradient(135deg,#F9C5AD,#F2B59E)'
+            "
+          />
+          <div class="hero-badge">
+            <span class="badge-icon">🎂</span>
+            <div class="badge-text">
+              <strong>Same Day Delivery</strong>
+              Order before 11 AM
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CATEGORIES ─── -->
+    <section class="categories-strip">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 40px">
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-sub">
+            Choose your craving — we've got something for every sweet tooth
+          </p>
+        </div>
+        <div class="cat-grid">
+          <a href="category.html?cat=Cakes" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80"
+              alt="Cakes"
+              loading="lazy"
+            />
+            <div class="cat-card-overlay">
+              <h3>🎂 Cakes</h3>
+              <p>Custom celebration cakes</p>
+              <span class="cat-arrow">→</span>
+            </div>
+          </a>
+          <a href="category.html?cat=Cookies" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80"
+              alt="Cookies"
+              loading="lazy"
+            />
+            <div class="cat-card-overlay">
+              <h3>🍪 Cookies</h3>
+              <p>Freshly baked, always chewy</p>
+              <span class="cat-arrow">→</span>
+            </div>
+          </a>
+          <a href="category.html?cat=Brownies" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80"
+              alt="Brownies"
+              loading="lazy"
+            />
+            <div class="cat-card-overlay">
+              <h3>🍫 Brownies</h3>
+              <p>Dense, fudgy & irresistible</p>
+              <span class="cat-arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PRODUCTS ─── -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="products-header">
+          <div>
+            <h2 class="section-title">Our Bestsellers</h2>
+            <p class="section-sub">Handpicked favourites, loved by thousands</p>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="Cakes">Cakes</button>
+            <button class="filter-tab" data-filter="Cookies">Cookies</button>
+            <button class="filter-tab" data-filter="Brownies">Brownies</button>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FEATURES ─── -->
+    <section class="features-strip">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-item">
+            <span class="feature-icon">🌿</span>
+            <div class="feature-title">Premium Ingredients</div>
+            <div class="feature-desc">
+              Only the finest Belgian chocolate, fresh cream, and real vanilla
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <div class="feature-title">Same Day Delivery</div>
+            <div class="feature-desc">
+              Order before 11 AM and receive your goodies by evening
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🎨</span>
+            <div class="feature-title">Custom Orders</div>
+            <div class="feature-desc">
+              Personalized cakes for birthdays, weddings, and every occasion
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <div class="feature-title">Secure Payments</div>
+            <div class="feature-desc">
+              100% safe checkout via Razorpay — UPI, cards, net banking
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ─── -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 40px">
+          <h2 class="section-title">What Our Customers Say</h2>
+          <p class="section-sub">Real reviews from real sweet lovers</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <p class="testimonial-text">
+              The Chocolate Truffle Cake was absolutely divine. My daughter's
+              birthday was made extra special with Bake Boss!
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👩</div>
+              <div>
+                <div class="testimonial-name">Priya Sharma</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <p class="testimonial-text">
+              Best fudge brownies I've ever had! Dense, gooey, and arrived
+              perfectly packaged. Will definitely order again.
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👨</div>
+              <div>
+                <div class="testimonial-name">Rahul Mehta</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <span class="testimonial-quote">"</span>
+            <p class="testimonial-text">
+              Ordered cookies for my office party — everyone loved them! The
+              delivery was prompt and the packaging was beautiful.
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👩</div>
+              <div>
+                <div class="testimonial-name">Ananya Patel</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo-name">Bake Boss</div>
+            <div class="logo-tag">Crafting Sweet Perfection</div>
+            <p>
+              Artisan bakery crafting handmade goods with premium ingredients
+              and love since 2020.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="category.html?cat=Cakes">Cakes</a></li>
+              <li><a href="category.html?cat=Cookies">Cookies</a></li>
+              <li><a href="category.html?cat=Brownies">Brownies</a></li>
+              <li><a href="cart.html">My Cart</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Info</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Custom Orders</a></li>
+              <li><a href="#">Delivery Policy</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:hello@bakeboss.in">hello@bakeboss.in</a></li>
+              <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+              <li><a href="#">WhatsApp Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2024 Bake Boss. All rights reserved.</span>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script type="module">
+      import {
+        fetchProducts,
+        renderProducts,
+        renderSkeletons,
+      } from "./js/products.js";
+      import { updateCartBadge } from "./js/cart.js";
+
+      // Init
+      updateCartBadge();
+
+      // Load & render products
+      const grid = document.getElementById("products-grid");
+      renderSkeletons(grid, 8);
+      let allProducts = [];
+
+      fetchProducts().then((products) => {
+        allProducts = products;
+        renderProducts(products, grid);
+      });
+
+      // Filter tabs
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          document
+            .querySelectorAll(".filter-tab")
+            .forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+          const filter = this.dataset.filter;
+          const filtered =
+            filter === "all"
+              ? allProducts
+              : allProducts.filter((p) => p.category === filter);
+          renderProducts(filtered, grid);
+        });
+      });
+
+      // Mobile menu
+      document.getElementById("hamburger-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.add("open");
+      });
+      document
+        .getElementById("close-menu-btn")
+        .addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.remove("open");
+        });
+    </script>
+>>>>>>> f622ea9 (1st deploy)
   </body>
 </html>

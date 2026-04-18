@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart — Bake Boss</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-name">Bake Boss</span>
+      <span class="logo-tag">Crafting Sweet Perfection</span>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="category.html?cat=Cakes">Cakes</a></li>
+      <li><a href="category.html?cat=Cookies">Cookies</a></li>
+      <li><a href="category.html?cat=Brownies">Brownies</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="cart.html" class="cart-icon-btn" aria-label="Cart">
+        🛒
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html" class="navbar-logo"><span class="logo-name">Bake Boss</span></a>
+    <button class="close-menu" id="close-menu-btn">✕</button>
+  </div>
+  <ul class="mobile-menu-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html?cat=Cakes">Cakes</a></li>
+    <li><a href="category.html?cat=Cookies">Cookies</a></li>
+    <li><a href="category.html?cat=Brownies">Brownies</a></li>
+  </ul>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb" style="justify-content:center;">
+      <a href="index.html">Home</a><span>›</span><span>Cart</span>
+    </div>
+    <h1>🛒 My Cart</h1>
+    <p>Review your order before checkout</p>
+  </div>
+</div>
+
+<!-- Cart Section -->
+<section class="cart-section">
+  <div class="container">
+
+    <!-- Empty State -->
+    <div id="empty-cart" class="empty-cart" style="display:none;">
+      <div class="empty-icon">🧺</div>
+      <h3>Your cart is empty!</h3>
+      <p>Looks like you haven't added anything yet. Let's fix that!</p>
+      <a href="index.html#products" class="btn btn-primary">Browse Products</a>
+    </div>
+
+    <!-- Cart Layout (visible when items exist) -->
+    <div class="cart-layout" id="cart-summary">
+      <div>
+        <div class="cart-items-list" id="cart-items"></div>
+        <div style="margin-top: 20px;">
+          <a href="index.html#products" style="color:var(--rose); font-size:.88rem; display:inline-flex; align-items:center; gap:6px;">
+            ← Continue Shopping
+          </a>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div id="summary-details">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="font-size:.78rem; color:var(--text-light); margin-top:12px; text-align:center;">
+          🚚 Free delivery on orders above ₹500
+        </div>
+        <a href="checkout.html" class="btn btn-rose" style="width:100%; justify-content:center; margin-top:16px; font-size:.95rem; display:flex;">
+          Proceed to Checkout →
+        </a>
+        <div style="text-align:center; margin-top:12px; font-size:.75rem; color:var(--text-light);">
+          🔒 Secured by Razorpay
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="toast-container"></div>
+
+<script type="module">
+  import { renderCartPage, updateCartBadge } from './js/cart.js';
+
+  updateCartBadge();
+  renderCartPage();
+
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+  });
+  document.getElementById('close-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.remove('open');
+  });
+</script>
+</body>
+</html>

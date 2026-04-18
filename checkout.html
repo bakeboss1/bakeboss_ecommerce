@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Bake Boss</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Razorpay SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-name">Bake Boss</span>
+      <span class="logo-tag">Crafting Sweet Perfection</span>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cart.html">← Back to Cart</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="cart.html" class="cart-icon-btn">
+        🛒
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb" style="justify-content:center;">
+      <a href="index.html">Home</a><span>›</span>
+      <a href="cart.html">Cart</a><span>›</span>
+      <span>Checkout</span>
+    </div>
+    <h1>Checkout</h1>
+    <p>You're just one step away from your sweet treat!</p>
+  </div>
+</div>
+
+<!-- Checkout Section -->
+<section class="checkout-section">
+  <div class="container">
+    <div class="checkout-layout">
+
+      <!-- Left: Form -->
+      <div class="checkout-form-card">
+        <h2>🙋 Delivery Details</h2>
+        <form id="checkout-form" novalidate>
+
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Rahul Sharma" autocomplete="name" />
+            <div class="form-error" id="name-error"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="9876543210" maxlength="10" autocomplete="tel" />
+              <div class="form-error" id="phone-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+              <div class="form-error" id="email-error"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <textarea id="address" name="address" placeholder="Flat no, Building name, Street, City, Pincode" autocomplete="street-address"></textarea>
+            <div class="form-error" id="address-error"></div>
+          </div>
+
+          <!-- Payment button -->
+          <button type="submit" class="btn btn-rose" id="pay-btn" style="width:100%; justify-content:center; font-size:1rem; padding:16px 32px; margin-top:8px;">
+            🔒 Pay Securely
+          </button>
+
+          <div class="razorpay-note" style="margin-top:16px;">
+            <span class="lock-icon">🔐</span>
+            <span>Your payment is secured by <strong>Razorpay</strong>. We accept UPI, cards, net banking & wallets.</span>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Right: Order Review -->
+      <div class="order-review">
+        <h3>📋 Your Order</h3>
+        <div id="order-items-list">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="checkout-summary-totals" style="margin-top:16px; border-top:1px solid var(--cream-dark); padding-top:16px;">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="font-size:.78rem; color:var(--text-light); margin-top:12px; text-align:center;">
+          🚚 Free delivery on orders above ₹500
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="toast-container"></div>
+
+<script type="module">
+  import { initCheckout } from './js/checkout.js';
+  import { updateCartBadge } from './js/cart.js';
+
+  updateCartBadge();
+  initCheckout();
+</script>
+</body>
+</html>
